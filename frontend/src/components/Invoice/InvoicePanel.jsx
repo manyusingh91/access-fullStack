@@ -248,7 +248,9 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                 </>
             )}
 
-            {(mode === "all" || (mode === "section" && activeSection === "external")) && <>
+            {(mode === "all" || (mode === "section" && activeSection === "external")) &&
+                Array.isArray(invoice.carbideOrderHistory) &&
+                invoice.carbideOrderHistory.length > 0 && <>
             <SectionTitle color="bg-[#062F4F]">CARBIDE ORDER HISTORY</SectionTitle>
             <div className="overflow-x-auto px-3 pb-3">
                 <table className="w-full border-collapse">
@@ -260,8 +262,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                         </tr>
                     </thead>
                     <tbody>
-                        {invoice.carbideOrderHistory?.length ? (
-                            invoice.carbideOrderHistory.map((row, index) => (
+                        {invoice.carbideOrderHistory.map((row, index) => (
                                 <tr key={`${row.uid}-${index}`} className={index % 2 ? "bg-[#edf4ff]" : "bg-white"}>
                                     <td className={cell}>{show(row.uid)}</td>
                                     <td className={cell}>{show(row.element)}</td>
@@ -271,14 +272,16 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                                     <td className={cell}>{show(row.id)}</td>
                                     <td className={cell}>{show(row.qty)}</td>
                                 </tr>
-                            ))
-                        ) : (
-                            <EmptyRow columns={7} />
-                        )}
+                            ))}
                     </tbody>
                 </table>
             </div>
-            <SectionTitle color="bg-[#062F4F]">EXTERNAL STEPS</SectionTitle>
+            </>}
+
+            {(mode === "all" || (mode === "section" && activeSection === "external")) &&
+                Array.isArray(invoice.externalSteps) &&
+                invoice.externalSteps.length > 0 && <>
+            <SectionTitle color="bg-[#16a34a]">EXTERNAL STEPS</SectionTitle>
             <div className="overflow-x-auto px-3 pb-3">
                 <table className="w-full border-collapse">
                     <thead>
@@ -301,8 +304,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                         </tr>
                     </thead>
                     <tbody>
-                        {invoice.externalSteps?.length ? (
-                            invoice.externalSteps.map((row, index) => (
+                        {invoice.externalSteps.map((row, index) => (
                                 <tr
                                     key={`${row.stepNo}-${index}`}
                                     className="bg-white"
@@ -328,17 +330,16 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                                         )}
                                     </td>
                                 </tr>
-                            ))
-                        ) : (
-                            <EmptyRow columns={9} />
-                        )}
+                            ))}
                     </tbody>
                 </table>
             </div>
             </>}
 
-            {(mode === "all" || (mode === "section" && activeSection === "internal")) && <>
-            <SectionTitle color="bg-[#062F4F]">INTERNAL STEPS</SectionTitle>
+            {(mode === "all" || (mode === "section" && activeSection === "internal")) &&
+                Array.isArray(invoice.internalSteps) &&
+                invoice.internalSteps.length > 0 && <>
+            <SectionTitle color="bg-[#eab308]">INTERNAL STEPS</SectionTitle>
             <div className="overflow-x-auto px-3 pb-3">
                 <table className="w-full border-collapse">
                     <thead>
@@ -360,8 +361,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                         </tr>
                     </thead>
                     <tbody>
-                        {invoice.internalSteps?.length ? (
-                            invoice.internalSteps.map((row, index) => (
+                        {invoice.internalSteps.map((row, index) => (
                                 <tr
                                     key={`${row.stepNo}-${row.startTime}-${index}`}
                                     className="bg-white"
@@ -388,16 +388,15 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                                     <td className={cell}>{show(row.qtyPiece)}</td>
                                     <td className={cell}>{show(row.size)}</td>
                                 </tr>
-                            ))
-                        ) : (
-                            <EmptyRow columns={8} />
-                        )}
+                            ))}
                     </tbody>
                 </table>
             </div>
             </>}
 
-            {(mode === "all" || (mode === "section" && activeSection === "tracking")) && <>
+            {(mode === "all" || (mode === "section" && activeSection === "tracking")) &&
+                Array.isArray(invoice.tracking) &&
+                invoice.tracking.length > 0 && <>
             <SectionTitle color="bg-[#062F4F]">TRACKING</SectionTitle>
             <div className="overflow-x-auto px-3 pb-4">
                 <table className="w-full border-collapse">
@@ -417,8 +416,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                         </tr>
                     </thead>
                     <tbody>
-                        {invoice.tracking?.length ? (
-                            invoice.tracking.map((row, index) => (
+                        {invoice.tracking.map((row, index) => (
                                 <tr
                                     key={`${row.uid}-${row.recordDate}-${index}`}
                                     className="bg-[#f3e8ff]"
@@ -437,10 +435,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
                                         {show(row.deviceName)}
                                     </td>
                                 </tr>
-                            ))
-                        ) : (
-                            <EmptyRow columns={5} />
-                        )}
+                            ))}
                     </tbody>
                 </table>
             </div>
