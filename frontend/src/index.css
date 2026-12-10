@@ -835,6 +835,26 @@ body {
     font-size: 9px;
 }
 
+.external-steps-header {
+    background: #16a34a !important;
+    color: #fff !important;
+}
+
+.external-steps-header th {
+    background: inherit !important;
+    color: inherit !important;
+}
+
+.internal-steps-header {
+    background: #fff000 !important;
+    color: #713f8a !important;
+}
+
+.internal-steps-header th {
+    background: inherit !important;
+    color: inherit !important;
+}
+
 .invoice-summary-placeholder {
     border: 1px solid #dce8fa;
     border-radius: 11px;
@@ -1200,9 +1220,9 @@ body {
 .location-theme-1 .invoice-summary table thead tr,
 .location-theme-2 .invoice-summary table thead tr,
 .location-theme-7 .invoice-summary table thead tr,
-.location-theme-1 .main-document table thead tr,
-.location-theme-2 .main-document table thead tr,
-.location-theme-7 .main-document table thead tr {
+.location-theme-1 .main-document table thead tr:not(.external-steps-header):not(.internal-steps-header),
+.location-theme-2 .main-document table thead tr:not(.external-steps-header):not(.internal-steps-header),
+.location-theme-7 .main-document table thead tr:not(.external-steps-header):not(.internal-steps-header) {
     background: var(--location-primary) !important;
 }
 

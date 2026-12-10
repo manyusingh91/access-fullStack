@@ -285,7 +285,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
             <div className="overflow-x-auto px-3 pb-3">
                 <table className="w-full border-collapse">
                     <thead>
-                        <tr className="bg-[#075dff] text-white">
+                        <tr className="external-steps-header">
                             {[
                                 "StepNo",
                                 "Piece",
@@ -343,7 +343,7 @@ const InvoicePanel = ({ uid, activeSection = "external", mode = "section" }) => 
             <div className="overflow-x-auto px-3 pb-3">
                 <table className="w-full border-collapse">
                     <thead>
-                        <tr className="bg-[#075dff] text-white">
+                        <tr className="internal-steps-header">
                             {[
                                 "StepNo",
                                 "Start_Time",
