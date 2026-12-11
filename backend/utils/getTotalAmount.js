@@ -6,8 +6,8 @@ function getTotalAmount(qty, price, discount, currency) {
     const discountAmount = (totalPrice * discountPercent) / 100;
     const totalAmount = totalPrice - discountAmount;
 
-    if (currency === "$") return totalAmount * 0.94;
-    if (currency === "Rs") return totalAmount / 90;
+    if (currency === "$") return totalAmount ;
+    if (currency === "Rs") return totalAmount;
     if (currency === "EU") return totalAmount;
     return totalAmount;
 }

@@ -128,7 +128,7 @@ async function printUIDsByPTNumber(ptNumber) {
             [ptNumber]
         );
 
-       
+        
     } catch (error) {
         console.error("Error fetching UIDs by PT Number:", error);
     }
